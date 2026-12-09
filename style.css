@@ -837,6 +837,44 @@ a {
   font-size: 12px;
 }
 
+.form-status {
+  grid-column: 1/-1;
+  min-height: 1.5em;
+  margin: 0;
+  color: #ffb35b;
+  font-size: 13px;
+}
+
+.form-toast {
+  position: fixed;
+  z-index: 1000;
+  right: 24px;
+  bottom: 24px;
+  max-width: min(420px,calc(100vw - 32px));
+  padding: 15px 20px;
+  border: 1px solid #55b987;
+  border-radius: 10px;
+  background: #14251d;
+  color: #e8fff2;
+  box-shadow: 0 12px 35px #0009;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .25s ease,transform .25s ease;
+}
+
+.form-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.form-toast-error {
+  border-color: #e5665d;
+  background: #301716;
+  color: #fff0ee;
+}
+
 .footer {
   min-height: 86px;
   display: flex;
@@ -972,7 +1010,7 @@ a {
   .contact-form {
     grid-template-columns: 1fr;
   }
-  .form-message,.form-submit {
+  .form-message,.form-submit,.form-status {
     grid-column: auto;
   }
   .footer {
