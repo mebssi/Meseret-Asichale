@@ -430,6 +430,61 @@ a {
   margin-top: 18px;
 }
 
+.cv-section {
+  grid-template-columns: 1fr;
+}
+
+.cv-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 27px;
+  border: 1px solid #2a2725;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#171615,#10100f);
+  box-shadow: 0 15px 32px #0005;
+}
+
+.cv-document-icon {
+  flex: 0 0 78px;
+  width: 78px;
+  height: 94px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #814a2c;
+  border-radius: 10px;
+  background: linear-gradient(145deg,#30190e,#1c1511);
+  color: #ff963c;
+  font: 700 22px var(--display);
+  box-shadow: 0 10px 22px #0005;
+}
+
+.cv-copy h3 {
+  margin: 0 0 8px;
+  font: 700 21px var(--display);
+}
+
+.cv-copy > p:not(.eyebrow) {
+  max-width: 600px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.cv-actions .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .certificates-section {
   grid-template-columns: 1fr;
 }
@@ -1222,6 +1277,12 @@ a {
   }
   .skills-grid,.projects-grid,.certificates-grid {
     grid-template-columns: 1fr;
+  }
+  .cv-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    padding: 21px;
   }
   .projects-heading {
     align-items: start;
