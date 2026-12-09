@@ -39,33 +39,55 @@ if (menuButton && navLinks) {
 }
 
 if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     if (!contactForm.reportValidity()) return;
 
     const formData = new FormData(contactForm);
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const phone = String(formData.get("phone") || "").trim();
-    const comment = String(formData.get("comment") || "").trim();
-    const subject = `Portfolio feedback from ${name}`;
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${phone || "Not provided"}`,
-      "",
-      "Feedback about the portfolio:",
-      comment,
-    ].join("\n");
+    const payload = Object.fromEntries(formData.entries());
+    payload._subject = `Portfolio feedback from ${payload.name || "a visitor"}`;
+    payload._replyto = payload.email;
 
-    const recipient = "samrias420@gmail.com";
-    const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    if (formStatus) {
-      formStatus.textContent = "Your email app should open with your feedback ready to send. Please press Send there to deliver it.";
+    const submitButton = contactForm.querySelector('[type="submit"]');
+    const originalButtonHTML = submitButton?.innerHTML;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending…";
     }
+    contactForm.setAttribute("aria-busy", "true");
+    if (formStatus) formStatus.textContent = "Sending your feedback…";
 
-    window.location.href = mailtoUrl;
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/samrias420@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      const succeeded = result.success === true || result.success === "true";
+
+      if (!response.ok || !succeeded) {
+        throw new Error(result.message || "The form service rejected the message.");
+      }
+
+      contactForm.reset();
+      if (formStatus) formStatus.textContent = "Your message was submitted successfully!";
+      window.alert("Your message was submitted successfully!");
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      if (formStatus) {
+        formStatus.textContent = "Your message could not be sent. Please try again or email samrias420@gmail.com.";
+      }
+    } finally {
+      contactForm.removeAttribute("aria-busy");
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonHTML || "Send message";
+      }
+    }
   });
 }
