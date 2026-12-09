@@ -991,6 +991,70 @@ a {
   transform: translate(3px,-3px);
 }
 
+.project-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 17px 10px;
+  color: #ff963c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.project-repo-link:hover {
+  color: #ffb46e;
+}
+
+.traffic-light-preview {
+  display: grid;
+  gap: 8px;
+  padding: 12px 15px;
+  border: 2px solid #d9c8a8;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#272622,#171716);
+  box-shadow: 0 14px 24px #0006;
+  transform: rotate(-4deg);
+}
+
+.traffic-light-preview i {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #353535;
+}
+
+.traffic-light-preview i:first-child {
+  background: #ff514c;
+  box-shadow: 0 0 17px #ff514c99;
+}
+
+.digital-clock-preview {
+  width: 190px;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 18px 12px;
+  border: 1px solid #b4c8a3;
+  border-radius: 10px;
+  background: linear-gradient(145deg,#233024,#111b16);
+  color: #d2f0c0;
+  box-shadow: 0 14px 24px #0006;
+  transform: rotate(3deg);
+}
+
+.digital-clock-preview strong {
+  font: 700 28px var(--display);
+  letter-spacing: 2px;
+}
+
+.digital-clock-preview span,.digital-clock-preview i {
+  color: #9ab28d;
+  font-size: 7px;
+  font-style: normal;
+  letter-spacing: 1px;
+}
+
 .project-details {
   margin: 0 17px 18px;
   border-top: 1px solid #2a2725;
