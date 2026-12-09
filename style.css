@@ -430,6 +430,97 @@ a {
   margin-top: 18px;
 }
 
+.certificates-section {
+  grid-template-columns: 1fr;
+}
+
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.certificate-card {
+  overflow: hidden;
+  border: 1px solid #2a2725;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#171615,#10100f);
+  box-shadow: 0 15px 32px #0005;
+}
+
+.certificate-image-link {
+  display: block;
+  background: #f4f4f4;
+  border-bottom: 1px solid #2a2725;
+}
+
+.certificate-image-link img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+.certificate-copy {
+  padding: 21px;
+}
+
+.certificate-copy .eyebrow {
+  margin-bottom: 8px;
+}
+
+.certificate-copy h3 {
+  font: 700 20px/1.3 var(--display);
+  margin: 0 0 8px;
+}
+
+.certificate-copy > p:not(.eyebrow) {
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.certificate-link {
+  display: inline-flex;
+  gap: 6px;
+  color: #ff963c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.certificate-link:hover {
+  color: #ffb46e;
+}
+
+.certificate-mark {
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #ed594d;
+  font: 800 42px var(--display);
+  background: linear-gradient(130deg,#111b32,#132c3c);
+  border-bottom: 1px solid #2a2725;
+}
+
+.certificate-mark span {
+  color: #f5f3ef;
+  font-size: 28px;
+}
+
+.certificate-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .projects-heading {
   display: flex;
   align-items: end;
@@ -658,6 +749,63 @@ a {
   top: 68px;
 }
 
+.attendance-card {
+  width: 200px;
+  padding: 13px 12px;
+  border: 1px solid #ffffff55;
+  border-radius: 10px;
+  background: #f7fbfa;
+  color: #253c34;
+  box-shadow: 0 14px 24px #0005;
+  transform: rotate(-3deg);
+}
+
+.attendance-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 10px;
+}
+
+.attendance-heading span {
+  color: #73847f;
+  font-size: 8px;
+}
+
+.attendance-row {
+  display: grid;
+  grid-template-columns: 23px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border-top: 1px solid #e3ebe8;
+  font-size: 7px;
+}
+
+.attendance-row i {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #dceee7;
+  color: #28624e;
+  font-size: 7px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.attendance-row strong,.attendance-row em {
+  color: #23815f;
+  font-size: 7px;
+  font-style: normal;
+}
+
+.attendance-row em {
+  color: #c27443;
+}
+
 .phone-preview {
   position: relative;
   width: 83px;
@@ -714,6 +862,50 @@ a {
   margin-top: 15px;
   border-radius: 6px;
   background: linear-gradient(100deg,#f52c1c,#ffb21e);
+}
+
+.calculator-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 16px 6px 7px;
+}
+
+.calculator-display {
+  display: block;
+  overflow: hidden;
+  margin: 0 2px 7px;
+  color: #343044;
+  font: 700 10px var(--display);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.calculator-keys {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 3px;
+}
+
+.calculator-keys i {
+  min-height: 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d8d3ed;
+  color: #39334c;
+  font-size: 6px;
+  font-style: normal;
+}
+
+.calculator-keys i:nth-child(4n),.calculator-keys i:last-child {
+  background: #ff9a47;
+  color: #fff;
+}
+
+.calculator-keys .zero-key {
+  grid-column: span 2;
+  border-radius: 10px;
 }
 
 .project-info {
@@ -1028,7 +1220,7 @@ a {
   .skills-section {
     padding: 70px 0;
   }
-  .skills-grid,.projects-grid {
+  .skills-grid,.projects-grid,.certificates-grid {
     grid-template-columns: 1fr;
   }
   .projects-heading {
@@ -1051,7 +1243,22 @@ a {
     padding-block: 20px;
     flex-wrap: wrap;
   }
-  .footer p {
+  .footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.footer-contact a {
+  color: var(--muted);
+}
+
+.footer-contact a:hover {
+  color: #ff963c;
+}
+
+.footer p {
     order: 3;
     width: 100%;
     text-align: center;
