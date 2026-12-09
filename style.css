@@ -744,6 +744,40 @@ a {
   transform: translate(3px,-3px);
 }
 
+.project-details {
+  margin: 0 17px 18px;
+  border-top: 1px solid #2a2725;
+  padding-top: 11px;
+}
+
+.project-details summary {
+  width: fit-content;
+  color: #ff963c;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.project-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-details summary::after {
+  content: " ↗";
+}
+
+.project-details[open] summary::after {
+  content: " −";
+}
+
+.project-details p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
 .tags {
   display: flex;
   gap: 7px;
