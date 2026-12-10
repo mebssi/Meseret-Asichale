@@ -1238,6 +1238,29 @@ a {
   color: #ff9843;
 }
 
+.footer-contact {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.footer-contact-row {
+  display: grid;
+  grid-template-columns: 68px auto;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--muted);
+}
+
+.footer-contact-row strong {
+  color: #e9e5e1;
+  font-weight: 500;
+}
+
+.footer-contact-row:hover,.footer-contact-row:hover strong {
+  color: #ff963c;
+}
+
 @keyframes float {
   0%,100% {
     transform: translateY(0);
@@ -1369,21 +1392,11 @@ a {
     flex-wrap: wrap;
   }
   .footer-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 12px;
-}
-
-.footer-contact a {
-  color: var(--muted);
-}
-
-.footer-contact a:hover {
-  color: #ff963c;
-}
-
-.footer p {
+    order: 2;
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .footer p {
     order: 3;
     width: 100%;
     text-align: center;
